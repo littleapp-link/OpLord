@@ -1,0 +1,122 @@
+/*! OpLord (c) 2026 littleapp.link */
+import { tune } from '../config/tune.js';
+export const SITE_KINDS = tune('SITE_KINDS', [
+{"id":"citadel","name":{"en":"Citadel","zh":"巨城"},"count":6,"capturable":true,"garrison":40,"reserves":-1,"tax":260},
+{"id":"city","name":{"en":"City","zh":"城市"},"count":12,"capturable":true,"garrison":30,"reserves":40,"tax":160},
+{"id":"town","name":{"en":"Town","zh":"市鎮"},"count":18,"capturable":true,"garrison":16,"reserves":8,"tax":90},
+{"id":"outpost","name":{"en":"Outpost","zh":"哨站"},"count":24,"capturable":true,"garrison":10,"reserves":0,"tax":40},
+{"id":"settlement","name":{"en":"Settlement","zh":"聚落"},"count":30,"capturable":false,"garrison":0,"reserves":0,"tax":0},
+] );
+export const FACTIONS = tune('FACTIONS', [
+{"id":"dam-wardens","name":{"en":"Dam Wardens","zh":"守壩軍"},"badge":"壩","seat":{"en":"Highdam","zh":"高壩城"},"citadel":true,"hp":1.1,"damage":0.95,"taken":0.75,"speed":0.88,"aim":1,"melee":1,"mounted":0.05,"cost":1.15,"signature":"shieldman","eliteName":{"en":"Floodgate","zh":"閘門衛"}},
+{"id":"refinery-crew","name":{"en":"Refinery Crew","zh":"煉油幫"},"badge":"油","seat":{"en":"Blackstack","zh":"黑煙城"},"citadel":true,"hp":1,"damage":1.15,"taken":1,"speed":1,"aim":0.95,"melee":1.05,"mounted":0.4,"cost":1.15,"signature":"mounted-gunner","eliteName":{"en":"Firebrand","zh":"火騎"}},
+{"id":"sand-riders","name":{"en":"Sand Riders","zh":"沙騎部"},"badge":"騎","seat":{"en":"Thousand Tents","zh":"千帳城"},"citadel":false,"hp":1.05,"damage":1.05,"taken":1.05,"speed":1.1,"aim":0.8,"melee":1.3,"mounted":0.7,"cost":1.1,"signature":"lancer","eliteName":{"en":"Red Wind","zh":"赤風騎"}},
+{"id":"rail-union","name":{"en":"Rail Union","zh":"鐵路公會"},"badge":"軌","seat":{"en":"Terminus","zh":"總站"},"citadel":true,"hp":1.05,"damage":1,"taken":0.97,"speed":1,"aim":1.05,"melee":1,"mounted":0.1,"cost":1.05,"signature":"gunner","eliteName":{"en":"Trackguard","zh":"護軌隊"}},
+{"id":"bunker-guard","name":{"en":"Bunker Guard","zh":"地堡軍"},"badge":"堡","seat":{"en":"Level Nine","zh":"九層城"},"citadel":false,"hp":1,"damage":1.1,"taken":0.9,"speed":0.95,"aim":1.35,"melee":0.9,"mounted":0.05,"cost":1.35,"signature":"marksman","eliteName":{"en":"Ninth Rifles","zh":"九層槍手"}},
+{"id":"salt-clan","name":{"en":"Salt Clan","zh":"鹽原族"},"badge":"鹽","seat":{"en":"Whitepan","zh":"白原"},"citadel":false,"hp":0.88,"damage":1.05,"taken":1.05,"speed":1.05,"aim":1.4,"melee":0.8,"mounted":0.1,"cost":1.05,"signature":"marksman","eliteName":{"en":"White Eye","zh":"白眼射手"}},
+{"id":"scrap-kings","name":{"en":"Scrap Kings","zh":"廢鐵王"},"badge":"廢","seat":{"en":"Heap Crown","zh":"鐵山城"},"citadel":false,"hp":1.3,"damage":1.05,"taken":0.9,"speed":0.85,"aim":0.75,"melee":1.25,"mounted":0.05,"cost":1.15,"signature":"shieldman","eliteName":{"en":"Iron Hide","zh":"鐵皮衛"}},
+{"id":"green-dome","name":{"en":"Green Dome","zh":"綠穹城"},"badge":"穹","seat":{"en":"Green Dome","zh":"綠穹"},"citadel":true,"hp":1.05,"damage":0.9,"taken":0.95,"speed":1,"aim":1.05,"melee":0.85,"mounted":0.05,"cost":1,"signature":"medic","eliteName":{"en":"Greenhand","zh":"綠手醫隊"}},
+{"id":"night-market","name":{"en":"Night Market","zh":"夜市會"},"badge":"市","seat":{"en":"Lantern Row","zh":"燈市"},"citadel":false,"hp":0.85,"damage":1.2,"taken":1.1,"speed":1.05,"aim":1,"melee":0.85,"mounted":0.1,"cost":1.05,"signature":"gunner","eliteName":{"en":"Lantern Gun","zh":"燈下槍"}},
+{"id":"storm-watch","name":{"en":"Storm Watch","zh":"觀風台"},"badge":"風","seat":{"en":"Vane Peak","zh":"風標城"},"citadel":false,"hp":0.95,"damage":1,"taken":1,"speed":1.2,"aim":1.1,"melee":0.95,"mounted":0.15,"cost":1,"signature":"mounted-gunner","eliteName":{"en":"Galewing","zh":"疾風翼"}},
+{"id":"pit-miners","name":{"en":"Pit Miners","zh":"礦坑盟"},"badge":"礦","seat":{"en":"Deepcut","zh":"深坑城"},"citadel":false,"hp":1.2,"damage":1.05,"taken":0.95,"speed":0.92,"aim":0.8,"melee":1.3,"mounted":0,"cost":1.05,"signature":"sapper","eliteName":{"en":"Deep Breaker","zh":"破岩手"}},
+{"id":"canal-folk","name":{"en":"Canal Folk","zh":"水渠幫"},"badge":"渠","seat":{"en":"Drywharf","zh":"旱碼頭"},"citadel":false,"hp":0.88,"damage":0.88,"taken":1.05,"speed":1.05,"aim":0.9,"melee":1,"mounted":0.05,"cost":0.6,"signature":"spearman","eliteName":{"en":"Long Poles","zh":"長篙手"}},
+{"id":"dust-walkers","name":{"en":"Dust Walkers","zh":"塵行者"},"badge":"塵","seat":{"en":"Bell Hollow","zh":"鐘谷"},"citadel":false,"hp":1.1,"damage":1,"taken":0.95,"speed":1.1,"aim":0.6,"melee":1.5,"mounted":0,"cost":0.9,"signature":"spearman","eliteName":{"en":"Bell Staff","zh":"鳴鐘棍手"}},
+{"id":"glass-city","name":{"en":"Glass City","zh":"玻璃城"},"badge":"璃","seat":{"en":"Glass City","zh":"玻璃城"},"citadel":true,"hp":0.92,"damage":1.1,"taken":0.98,"speed":1,"aim":1.3,"melee":0.75,"mounted":0.05,"cost":1.1,"signature":"marksman","eliteName":{"en":"Prism","zh":"稜鏡射手"}},
+{"id":"highway-kin","name":{"en":"Highway Kin","zh":"公路家族"},"badge":"路","seat":{"en":"Cloverleaf","zh":"立交城"},"citadel":false,"hp":1.05,"damage":1.1,"taken":1.05,"speed":1.05,"aim":0.8,"melee":1.15,"mounted":0.55,"cost":1.05,"signature":"lancer","eliteName":{"en":"Road Baron","zh":"路霸騎"}},
+{"id":"bone-hunters","name":{"en":"Bone Hunters","zh":"獵骨人"},"badge":"獵","seat":{"en":"Ribgate","zh":"肋骨門"},"citadel":false,"hp":1,"damage":1.05,"taken":1,"speed":1.12,"aim":1.15,"melee":1.1,"mounted":0.1,"cost":1.1,"signature":"spearman","eliteName":{"en":"Beast Spear","zh":"獵獸矛"}},
+{"id":"free-harbour","name":{"en":"Free Harbour","zh":"自由港"},"badge":"港","seat":{"en":"Stranded Fleet","zh":"擱淺港"},"citadel":false,"hp":1.05,"damage":1,"taken":1,"speed":0.95,"aim":1.1,"melee":1,"mounted":0,"cost":0.95,"signature":"gunner","eliteName":{"en":"Deck Gunner","zh":"甲板槍手"}},
+{"id":"iron-legion","name":{"en":"Iron Legion","zh":"鐵軍團"},"badge":"軍","seat":{"en":"Anvil","zh":"鐵砧城"},"citadel":true,"hp":1.35,"damage":1.35,"taken":0.75,"speed":1,"aim":1.3,"melee":1.3,"mounted":0.25,"cost":2.5,"signature":"shieldman","eliteName":{"en":"Anvil Guard","zh":"鐵砧衛"}},
+{"id":"raiders","name":{"en":"Raiders","zh":"掠奪者"},"badge":"賊","seat":null,"citadel":false,"hp":0.9,"damage":0.95,"taken":1.1,"speed":1.05,"aim":0.8,"melee":1.05,"mounted":0.2,"cost":null,"signature":null,"eliteName":null},
+] );
+export const WEAPONS = tune('WEAPONS', [
+{"id":"machete","name":{"en":"Machete","zh":"開山刀"},"type":"blade","damage":34,"pellets":1,"every":0.6,"range":2,"far":2,"mag":null,"reload":null,"price":25,"radius":null,"gate":null},
+{"id":"twin-cleavers","name":{"en":"Twin cleavers","zh":"雙刃"},"type":"blade","damage":24,"pellets":1,"every":0.35,"range":1.8,"far":1.8,"mag":null,"reload":null,"price":140,"radius":null,"gate":null},
+{"id":"sledgehammer","name":{"en":"Sledgehammer","zh":"大鐵鎚"},"type":"blade","damage":62,"pellets":1,"every":1.1,"range":2.1,"far":2.1,"mag":null,"reload":null,"price":120,"radius":null,"gate":null},
+{"id":"rebar-spear","name":{"en":"Rebar spear","zh":"鋼筋矛"},"type":"pole","damage":32,"pellets":1,"every":0.75,"range":3,"far":3,"mag":null,"reload":null,"price":40,"radius":null,"gate":null},
+{"id":"shock-pike","name":{"en":"Shock pike","zh":"電擊矛"},"type":"pole","damage":44,"pellets":1,"every":0.85,"range":3.2,"far":3.2,"mag":null,"reload":null,"price":260,"radius":null,"gate":null},
+{"id":"iron-staff","name":{"en":"Iron staff","zh":"鐵棍"},"type":"pole","damage":28,"pellets":1,"every":0.5,"range":2.7,"far":2.7,"mag":null,"reload":null,"price":60,"radius":null,"gate":null},
+{"id":"pipe-pistol","name":{"en":"Pipe pistol","zh":"土製手槍"},"type":"sidearm","damage":20,"pellets":1,"every":0.4,"range":10,"far":14,"mag":8,"reload":1.6,"price":90,"radius":null,"gate":null},
+{"id":"revolver","name":{"en":"Revolver","zh":"左輪"},"type":"sidearm","damage":38,"pellets":1,"every":0.65,"range":11,"far":17,"mag":6,"reload":2.2,"price":240,"radius":null,"gate":null},
+{"id":"sawn-off","name":{"en":"Sawn-off","zh":"短管霰彈槍"},"type":"sidearm","damage":11,"pellets":6,"every":0.9,"range":5,"far":7,"mag":2,"reload":2,"price":280,"radius":null,"gate":null},
+{"id":"scrap-rifle","name":{"en":"Scrap rifle","zh":"拼裝步槍"},"type":"long-gun","damage":52,"pellets":1,"every":1.6,"range":17,"far":25,"mag":5,"reload":2.6,"price":300,"radius":null,"gate":null},
+{"id":"hunting-rifle","name":{"en":"Hunting rifle","zh":"獵槍"},"type":"long-gun","damage":74,"pellets":1,"every":1.7,"range":22,"far":36,"mag":5,"reload":2.4,"price":900,"radius":null,"gate":null},
+{"id":"pump-shotgun","name":{"en":"Pump shotgun","zh":"泵動霰彈槍"},"type":"long-gun","damage":10,"pellets":8,"every":1,"range":7,"far":10,"mag":6,"reload":3,"price":520,"radius":null,"gate":null},
+{"id":"submachine-gun","name":{"en":"Submachine gun","zh":"衝鋒槍"},"type":"long-gun","damage":14,"pellets":1,"every":0.12,"range":13,"far":18,"mag":30,"reload":2.4,"price":1100,"radius":null,"gate":null},
+{"id":"belt-gun","name":{"en":"Belt gun","zh":"機槍"},"type":"long-gun","damage":18,"pellets":1,"every":0.13,"range":18,"far":28,"mag":60,"reload":4.5,"price":4500,"radius":null,"gate":null},
+{"id":"pipe-bomb","name":{"en":"Pipe bomb","zh":"土製炸彈"},"type":"thrown","damage":90,"pellets":1,"every":null,"range":12,"far":12,"mag":null,"reload":null,"price":45,"radius":3,"gate":600},
+{"id":"long-thirst","name":{"en":"Long Thirst","zh":"長渴"},"type":"blade","damage":48,"pellets":1,"every":0.5,"range":2.4,"far":2.4,"mag":null,"reload":null,"price":1600,"radius":null,"gate":null},
+{"id":"old-axle","name":{"en":"Old Axle","zh":"老車軸"},"type":"blade","damage":86,"pellets":1,"every":1.05,"range":2.4,"far":2.4,"mag":null,"reload":null,"price":1800,"radius":null,"gate":null},
+{"id":"stormline","name":{"en":"Stormline","zh":"風暴線"},"type":"pole","damage":58,"pellets":1,"every":0.75,"range":3.6,"far":3.6,"mag":null,"reload":null,"price":2000,"radius":null,"gate":null},
+{"id":"last-word","name":{"en":"Last Word","zh":"最後一言"},"type":"sidearm","damage":60,"pellets":1,"every":0.7,"range":13,"far":20,"mag":6,"reload":1.8,"price":2200,"radius":null,"gate":null},
+{"id":"widow-lamp","name":{"en":"Widow Lamp","zh":"寡婦燈"},"type":"long-gun","damage":105,"pellets":1,"every":1.6,"range":25,"far":44,"mag":5,"reload":2,"price":2600,"radius":null,"gate":null},
+{"id":"choirmaster","name":{"en":"Choirmaster","zh":"領唱者"},"type":"long-gun","damage":19,"pellets":1,"every":0.11,"range":15,"far":21,"mag":40,"reload":2.2,"price":3000,"radius":null,"gate":null},
+] );
+export const GEAR = tune('GEAR', [
+{"id":"goggles","name":{"en":"Goggles","zh":"護目鏡"},"slot":"head","price":20,"guard":0,"hp":0,"aim":0.05,"speed":0,"reload":0,"range":0,"stormproof":false},
+{"id":"hard-hat","name":{"en":"Hard hat","zh":"安全帽"},"slot":"head","price":70,"guard":0.08,"hp":0,"aim":0,"speed":0,"reload":0,"range":0,"stormproof":false},
+{"id":"riot-helmet","name":{"en":"Riot helmet","zh":"防暴頭盔"},"slot":"head","price":220,"guard":0.14,"hp":0,"aim":0,"speed":0,"reload":0,"range":0,"stormproof":false},
+{"id":"duster","name":{"en":"Duster","zh":"風衣"},"slot":"body","price":35,"guard":0.06,"hp":0,"aim":0,"speed":0,"reload":0,"range":0,"stormproof":true},
+{"id":"tyre-vest","name":{"en":"Tyre vest","zh":"輪胎甲"},"slot":"body","price":140,"guard":0.16,"hp":0,"aim":0,"speed":0,"reload":0,"range":0,"stormproof":false},
+{"id":"plate-rig","name":{"en":"Plate rig","zh":"鋼板甲"},"slot":"body","price":420,"guard":0.28,"hp":0,"aim":0,"speed":-0.06,"reload":0,"range":0,"stormproof":false},
+{"id":"wraps","name":{"en":"Wraps","zh":"綁腿"},"slot":"feet","price":15,"guard":0,"hp":0,"aim":0,"speed":0.03,"reload":0,"range":0,"stormproof":false},
+{"id":"road-boots","name":{"en":"Road boots","zh":"公路靴"},"slot":"feet","price":80,"guard":0,"hp":0,"aim":0,"speed":0.07,"reload":0,"range":0,"stormproof":false},
+{"id":"steel-boots","name":{"en":"Steel boots","zh":"鋼頭靴"},"slot":"feet","price":160,"guard":0.05,"hp":0,"aim":0,"speed":0.03,"reload":0,"range":0,"stormproof":false},
+{"id":"water-flask","name":{"en":"Water flask","zh":"水壺"},"slot":"extra","price":50,"guard":0,"hp":15,"aim":0,"speed":0,"reload":0,"range":0,"stormproof":false},
+{"id":"bandolier","name":{"en":"Bandolier","zh":"彈帶"},"slot":"extra","price":120,"guard":0,"hp":0,"aim":0,"speed":0,"reload":-0.25,"range":0,"stormproof":false},
+{"id":"scope","name":{"en":"Scope","zh":"瞄準鏡"},"slot":"extra","price":240,"guard":0,"hp":0,"aim":0,"speed":0,"reload":0,"range":0.2,"stormproof":false},
+] );
+export const CLASSES = tune('CLASSES', [
+{"id":"fighter","name":{"en":"Fighter","zh":"近戰兵"},"from":"rookie","hp":1.05,"melee":1.1,"aim":0.8,"speed":1,"mounted":false},
+{"id":"shooter","name":{"en":"Shooter","zh":"射手"},"from":"rookie","hp":0.95,"melee":0.8,"aim":1.1,"speed":1,"mounted":false},
+{"id":"rider","name":{"en":"Rider","zh":"騎手"},"from":"rookie","hp":1,"melee":1.05,"aim":0.85,"speed":1,"mounted":true},
+{"id":"support","name":{"en":"Support","zh":"後勤兵"},"from":"rookie","hp":1,"melee":0.9,"aim":0.9,"speed":1,"mounted":false},
+{"id":"spearman","name":{"en":"Spearman","zh":"長矛手"},"from":"fighter","hp":1.05,"melee":1.15,"aim":0.7,"speed":1,"mounted":false},
+{"id":"shieldman","name":{"en":"Shieldman","zh":"盾衛"},"from":"fighter","hp":1.25,"melee":1,"aim":0.6,"speed":0.88,"mounted":false},
+{"id":"marksman","name":{"en":"Marksman","zh":"神射手"},"from":"shooter","hp":0.9,"melee":0.65,"aim":1.3,"speed":1,"mounted":false},
+{"id":"gunner","name":{"en":"Gunner","zh":"機槍手"},"from":"shooter","hp":0.95,"melee":0.7,"aim":0.95,"speed":0.9,"mounted":false},
+{"id":"lancer","name":{"en":"Lancer","zh":"衝騎"},"from":"rider","hp":1.1,"melee":1.3,"aim":0.5,"speed":1,"mounted":true},
+{"id":"mounted-gunner","name":{"en":"Mounted gunner","zh":"騎槍手"},"from":"rider","hp":0.9,"melee":0.85,"aim":0.6,"speed":1,"mounted":true},
+{"id":"sapper","name":{"en":"Sapper","zh":"爆破手"},"from":"support","hp":1,"melee":0.95,"aim":0.85,"speed":1.05,"mounted":false},
+{"id":"medic","name":{"en":"Medic","zh":"醫護兵"},"from":"support","hp":1,"melee":0.7,"aim":0.8,"speed":1,"mounted":false},
+] );
+export const UPGRADES = tune('UPGRADES', [
+{"xp":40,"fee":20},
+{"xp":100,"fee":50},
+{"xp":220,"fee":110},
+] );
+export const UPGRADE_GAIN = tune('UPGRADE_GAIN', {"hp":1.15,"damage":1.12,"taken":0.95,"aim":1.06} );
+export const RENOWN = tune('RENOWN', [
+{"name":{"en":"Unknown","zh":"無名"},"points":0,"band":0,"officers":1,"squads":2},
+{"name":{"en":"Known","zh":"小有名氣"},"points":50,"band":2,"officers":2,"squads":3},
+{"name":{"en":"Respected","zh":"受人敬重"},"points":150,"band":6,"officers":3,"squads":4},
+{"name":{"en":"Noted","zh":"遠近皆知"},"points":300,"band":12,"officers":4,"squads":6},
+{"name":{"en":"Famous","zh":"名震一方"},"points":600,"band":24,"officers":5,"squads":8},
+{"name":{"en":"Feared","zh":"威名遠播"},"points":1000,"band":40,"officers":6,"squads":10},
+{"name":{"en":"Great","zh":"一代豪強"},"points":1600,"band":64,"officers":7,"squads":12},
+{"name":{"en":"Legendary","zh":"傳奇"},"points":2500,"band":100,"officers":8,"squads":14},
+{"name":{"en":"Myth","zh":"廢土神話"},"points":4000,"band":100,"officers":9,"squads":16},
+] );
+export const OFFICER_RANKS = tune('OFFICER_RANKS', [
+{"name":{"en":"Squad leader","zh":"隊正"},"men":10,"level":1,"merits":0,"renown":"Unknown","fee":0,"pay":6},
+{"name":{"en":"Lieutenant","zh":"副將"},"men":20,"level":8,"merits":15,"renown":"Noted","fee":200,"pay":12},
+{"name":{"en":"General","zh":"大將"},"men":40,"level":16,"merits":50,"renown":"Great","fee":600,"pay":25},
+] );
+export const COMPANIONS = tune('COMPANIONS', [
+{"name":{"en":"Boulder","zh":"大石"},"cls":"shieldman"},
+{"name":{"en":"Wren","zh":"阿鷦"},"cls":"marksman"},
+{"name":{"en":"Doc Salt","zh":"鹽醫生"},"cls":"medic"},
+{"name":{"en":"Wrench","zh":"扳手"},"cls":"sapper"},
+{"name":{"en":"Ledger","zh":"算盤"},"cls":"gunner"},
+{"name":{"en":"Swift","zh":"飛沙"},"cls":"lancer"},
+] );
+export const GOODS = tune('GOODS', [
+{"id":"medicine","price":30},
+{"id":"seeds","price":16},
+{"id":"fuel","price":12},
+{"id":"scrap","price":8},
+{"id":"salt","price":22},
+{"id":"cloth","price":24},
+{"id":"hides","price":20},
+{"id":"honey","price":28},
+{"id":"pottery","price":18},
+] );

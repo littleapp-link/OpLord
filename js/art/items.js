@@ -1,0 +1,45 @@
+/*! OpLord (c) 2026 littleapp.link */
+import { BONE, BONED, BOOT, CONCD, CRIMSON, DARK, FELT, GLASS, LEAF, LEAFL, LEATHER, LENS, ROPE, RUST, RUSTD, RUSTL, SACK, SACKD, SHADE, SPARK, ST, STD, STK, STL, TARP, TYRE, WATER, WATERL, WHITE, WOOD, WOODL } from './palette.js';
+import { line, } from './paint.js';
+const rows = (p , c , ...r ) => { for (const [y, x, w] of r) p(x, y, w, 1, c); };
+export const ITEM = {
+goggles: (p) => { p(1, 9, 20, 3, LEATHER); p(1, 9, 20, 1, FELT); for (const x of [3, 12]) { p(x, 7, 7, 8, STD); p(x + 1, 6, 5, 10, STD); p(x + 1, 8, 5, 6, LENS); p(x + 1, 8, 2, 2, WHITE); p(x + 4, 12, 2, 2, SPARK); } p(10, 10, 2, 2, STK); },
+'hard-hat': (p) => { rows(p, SPARK, [5, 8, 6], [6, 6, 10], [7, 5, 12], [8, 4, 14], [9, 4, 14], [10, 3, 16], [11, 3, 16], [12, 3, 16]); p(9, 4, 4, 9, LENS); p(5, 8, 2, 4, WHITE); p(1, 13, 20, 2, LENS); p(1, 15, 20, 1, RUST); },
+'riot-helmet': (p) => { rows(p, STK, [3, 7, 8], [4, 5, 12], [5, 4, 14], [6, 3, 16], [7, 3, 16], [8, 3, 16]); p(6, 4, 5, 1, ST); p(3, 9, 16, 6, GLASS); p(4, 9, 14, 5, WATERL); p(5, 10, 3, 3, WHITE); p(3, 15, 16, 1, STD); p(4, 16, 3, 3, STK); p(15, 16, 3, 3, STK); p(7, 17, 8, 2, DARK); },
+duster: (p) => { p(7, 2, 8, 3, FELT); p(4, 4, 14, 8, WOODL); p(2, 5, 3, 9, WOOD); p(17, 5, 3, 9, WOOD); p(4, 12, 14, 8, WOODL); p(3, 17, 16, 3, WOOD); p(10, 4, 2, 16, SHADE); p(7, 3, 3, 5, SACKD); p(12, 3, 3, 5, SACKD); p(5, 11, 12, 1, LEATHER); p(10, 11, 2, 1, SPARK); },
+'tyre-vest': (p) => { p(5, 3, 3, 4, LEATHER); p(14, 3, 3, 4, LEATHER); p(4, 6, 14, 13, TYRE); for (const y of [7, 10, 13, 16]) { p(4, y, 14, 1, STK); for (let x = 5; x < 18; x += 3) p(x, y + 1, 1, 1, CONCD); } p(3, 12, 16, 2, LEATHER); p(9, 12, 4, 2, ST); },
+'plate-rig': (p) => { p(5, 2, 3, 4, LEATHER); p(14, 2, 3, 4, LEATHER); p(4, 5, 14, 14, ST); p(4, 5, 14, 2, STL); p(4, 11, 14, 1, STK); p(4, 17, 14, 2, STD); p(10, 6, 2, 12, STD); for (const [x, y] of [[5, 8], [16, 8], [5, 14], [16, 14]] ) p(x, y, 1, 1, STK); p(1, 5, 4, 5, STD); p(17, 5, 4, 5, STD); p(1, 5, 4, 1, STL); p(17, 5, 4, 1, STL); },
+wraps: (p) => { p(6, 2, 7, 14, SACK); for (const y of [4, 7, 10, 13]) line(p, 6, y + 1, 12, y - 1, SACKD); p(6, 16, 11, 3, SACK); p(6, 18, 12, 2, BONED); p(13, 4, 4, 1, SACK); p(16, 4, 1, 5, SACKD); },
+'road-boots': (p) => { p(6, 2, 7, 13, LEATHER); p(6, 2, 7, 2, FELT); p(6, 14, 11, 4, LEATHER); p(13, 13, 3, 2, LEATHER); p(5, 18, 13, 2, BOOT); for (const y of [6, 8, 10, 12]) p(10, y, 3, 1, ROPE); p(7, 5, 1, 8, WOODL); },
+'steel-boots': (p) => { p(6, 2, 7, 13, STK); p(6, 2, 7, 2, STD); p(6, 14, 11, 4, STK); p(5, 18, 13, 2, DARK); p(12, 13, 5, 5, ST); p(13, 13, 3, 1, STL); p(7, 5, 5, 7, ST); p(7, 5, 2, 7, STL); },
+'water-flask': (p) => { p(9, 2, 4, 3, STD); p(10, 1, 2, 1, STK); rows(p, TARP, [5, 7, 8], [6, 5, 12], [7, 4, 14]); p(4, 8, 14, 9, TARP); rows(p, TARP, [17, 5, 12], [18, 7, 8]); p(6, 9, 10, 6, WATER); p(6, 9, 10, 1, WATERL); p(7, 10, 2, 3, WATERL); line(p, 3, 4, 3, 15, LEATHER); line(p, 18, 4, 18, 15, LEATHER); },
+bandolier: (p) => { line(p, 2, 3, 17, 18, LEATHER, 3, 3); line(p, 2, 3, 17, 18, FELT, 1, 1); for (let i = 0; i < 6; i++) { p(5 + i * 2.4, 3 + i * 2.4, 2, 3, SPARK); p(5 + i * 2.4, 2 + i * 2.4, 2, 1, RUSTL); } },
+scope: (p) => { p(1, 8, 4, 7, STK); p(5, 9, 11, 5, STD); p(5, 9, 11, 1, ST); p(16, 7, 5, 9, STK); p(20, 8, 1, 7, WATERL); p(9, 5, 4, 4, STK); p(10, 5, 2, 1, ST); p(6, 14, 2, 3, STK); p(13, 14, 2, 3, STK); p(5, 17, 11, 1, STD); },
+medkit: (p) => { p(8, 3, 6, 2, STD); p(2, 5, 18, 14, WHITE); p(2, 5, 18, 1, BONE); p(2, 17, 18, 2, BONED); p(9, 7, 4, 10, LEAF); p(6, 10, 10, 4, LEAF); },
+medicine: (p) => { p(4, 3, 7, 3, STL); p(3, 6, 9, 13, RUSTL); p(3, 9, 9, 6, WHITE); p(6, 10, 3, 4, LEAF); p(4, 6, 2, 13, SPARK); p(13, 11, 7, 8, BONE); p(13, 11, 7, 2, TARP); p(15, 14, 3, 1, LEAF); p(16, 13, 1, 3, LEAF); },
+seeds: (p) => { rows(p, SACK, [7, 6, 10], [8, 5, 12]); p(4, 9, 14, 10, SACK); p(4, 17, 14, 2, SACKD); p(6, 5, 10, 2, SACKD); p(7, 7, 8, 1, ROPE); p(10, 10, 2, 6, LEAF); p(7, 10, 3, 2, LEAFL); p(12, 11, 3, 2, LEAFL); p(10, 1, 1, 4, LEAF); p(8, 1, 2, 2, LEAFL); p(11, 2, 3, 2, LEAFL); },
+fuel: (p) => { p(4, 5, 14, 14, CRIMSON); p(4, 5, 14, 1, RUSTL); p(4, 5, 1, 14, RUSTL); p(6, 2, 7, 2, CRIMSON); p(6, 3, 2, 3, CRIMSON); p(14, 2, 4, 3, STD); line(p, 6, 8, 15, 17, RUSTD); line(p, 15, 8, 6, 17, RUSTD); p(9, 11, 4, 4, SPARK); },
+salt: (p) => { p(3, 8, 16, 11, WOOD); p(3, 8, 16, 2, WOODL); p(3, 13, 16, 1, SHADE); rows(p, WHITE, [3, 9, 4], [4, 7, 8], [5, 6, 10], [6, 5, 12], [7, 4, 14]); p(12, 5, 3, 2, BONED); },
+cloth: (p) => { p(3, 5, 16, 5, TARP); p(3, 11, 16, 4, CRIMSON); p(3, 16, 16, 3, SACK); for (const y of [5, 11, 16]) p(3, y, 16, 1, WHITE); p(9, 4, 3, 16, ROPE); },
+hides: (p) => { rows(p, LEATHER, [2, 8, 6], [3, 3, 16], [4, 2, 18], [5, 4, 14]); p(5, 6, 12, 10, LEATHER); rows(p, LEATHER, [16, 3, 16], [17, 2, 18], [18, 3, 5]); p(14, 18, 5, 1, LEATHER); p(8, 5, 6, 10, WOODL); p(10, 4, 2, 13, FELT); },
+bread: (p) => { p(3, 9, 16, 8, RUSTL); p(4, 7, 14, 3, SPARK); p(3, 15, 16, 2, ROPE); p(6, 9, 3, 2, BONE); p(12, 10, 3, 2, BONE); p(9, 13, 3, 1, ROPE); },
+pickles: (p) => { p(6, 2, 10, 3, RUSTL); p(4, 5, 14, 14, WHITE); p(6, 8, 10, 10, SPARK); p(7, 9, 2, 8, ROPE); p(11, 8, 2, 9, RUSTL); p(14, 10, 1, 6, ROPE); },
+meat: (p) => { p(4, 3, 14, 2, ROPE); p(5, 5, 4, 12, RUSTL); p(12, 5, 4, 10, RUSTL); p(6, 7, 1, 8, BONE); p(13, 7, 1, 6, BONE); },
+honey: (p) => { p(6, 2, 10, 3, SACK); p(6, 4, 10, 1, ROPE); p(4, 6, 14, 13, SPARK); p(4, 6, 14, 2, BONE); p(4, 17, 14, 2, RUSTL); p(6, 9, 2, 7, WHITE); p(9, 10, 7, 5, BONE); p(11, 11, 3, 3, RUSTL); },
+pottery: (p) => { p(8, 2, 6, 2, RUSTD); p(9, 4, 4, 2, RUST); rows(p, RUSTL, [6, 6, 10], [7, 5, 12], [15, 5, 12], [16, 6, 10], [17, 7, 8]); p(4, 8, 14, 7, RUSTL); p(4, 10, 14, 2, BONE); p(6, 8, 2, 6, SPARK); p(8, 18, 6, 1, RUSTD); },
+scrap: (p) => { p(2, 14, 18, 5, STK); p(4, 10, 9, 6, RUST); p(4, 10, 9, 1, RUSTL); p(11, 7, 7, 8, STD); p(11, 7, 7, 1, ST); p(13, 9, 3, 3, DARK); line(p, 2, 8, 9, 15, ST, 2, 2); p(5, 5, 5, 5, ST); p(6, 4, 3, 7, ST); p(7, 6, 1, 3, STK); p(3, 17, 4, 1, RUSTL); p(14, 17, 5, 1, STD); },
+};
+Object.assign(ITEM, {
+heart: (p) => { rows(p, CRIMSON, [5, 4, 5], [5, 13, 5], [6, 3, 7], [6, 12, 7], [7, 2, 18], [8, 2, 18], [9, 2, 18], [10, 3, 16], [11, 4, 14], [12, 5, 12], [13, 6, 10], [14, 7, 8], [15, 8, 6], [16, 9, 4], [17, 10, 2]); p(4, 7, 3, 3, RUSTL); p(4, 7, 2, 1, WHITE); },
+standard: (p) => { p(4, 1, 2, 20, WOODL); p(4, 1, 1, 20, WOOD); p(6, 3, 13, 9, SPARK); p(6, 3, 13, 1, WHITE); p(16, 6, 3, 3, DARK); p(9, 5, 5, 5, RUST); p(10, 4, 3, 7, RUST); },
+letter: (p) => { p(2, 5, 18, 13, BONE); p(2, 16, 18, 2, BONED); line(p, 2, 5, 10, 12, SACKD); line(p, 19, 5, 11, 12, SACKD); p(9, 10, 4, 4, CRIMSON); },
+poster: (p) => { p(4, 1, 14, 19, BONE); p(4, 18, 14, 2, BONED); p(6, 3, 10, 2, DARK); p(7, 6, 8, 7, SACKD); p(9, 7, 4, 4, LEATHER); p(8, 6, 6, 1, DARK); p(6, 14, 10, 1, DARK); p(8, 16, 6, 1, CRIMSON); p(10, 0, 2, 2, STD); },
+star: (p) => { rows(p, SPARK, [2, 10, 2], [3, 10, 2], [4, 9, 4], [5, 9, 4], [6, 8, 6], [7, 2, 18], [8, 3, 16], [9, 5, 12], [10, 6, 10], [11, 6, 10], [12, 5, 12], [13, 5, 12], [14, 4, 6], [14, 12, 6], [15, 4, 4], [15, 14, 4], [16, 3, 3], [16, 16, 3]); p(10, 9, 2, 3, WHITE); },
+chest: (p) => { p(2, 6, 18, 13, WOODL); p(2, 6, 18, 5, WOOD); p(2, 10, 18, 2, STD); p(4, 6, 2, 13, STD); p(16, 6, 2, 13, STD); p(9, 9, 4, 5, SPARK); p(10, 11, 2, 2, DARK); },
+coins: (p) => { for (const [x, y] of [[3, 14], [3, 11], [11, 15], [11, 12], [11, 9], [7, 6]] ) { p(x, y, 8, 3, SPARK); p(x, y, 8, 1, LENS); p(x, y + 2, 8, 1, RUSTL); } },
+sleep: (p) => { p(1, 12, 20, 5, WOODL); p(1, 17, 2, 3, WOOD); p(19, 17, 2, 3, WOOD); p(1, 6, 2, 12, WOOD); p(3, 9, 5, 4, WHITE); p(8, 10, 12, 4, TARP); p(14, 2, 5, 1, SPARK); p(17, 3, 1, 1, SPARK); p(16, 4, 1, 1, SPARK); p(14, 5, 5, 1, SPARK); },
+speaker: (p) => { p(3, 8, 5, 6, ST); line(p, 8, 8, 12, 4, ST, 1, 6); p(8, 7, 2, 8, ST); p(10, 5, 3, 12, STL); p(15, 8, 1, 6, SPARK); p(18, 5, 1, 12, SPARK); },
+book: (p) => { p(3, 3, 15, 16, RUST); p(3, 3, 2, 16, RUSTD); p(6, 5, 10, 5, BONE); p(8, 7, 6, 1, DARK); p(5, 17, 13, 2, BONE); },
+shield: (p) => { p(3, 3, 16, 9, STD); rows(p, STD, [12, 4, 14], [13, 4, 14], [14, 5, 12], [15, 6, 10], [16, 7, 8], [17, 8, 6], [18, 10, 2]); p(5, 5, 5, 7, ST); p(12, 5, 5, 7, SPARK); p(3, 3, 16, 1, STL); },
+swords: (p) => { line(p, 3, 3, 16, 16, STL, 2, 2); line(p, 18, 3, 5, 16, ST, 2, 2); p(2, 16, 5, 2, WOOD); p(15, 16, 5, 2, WOOD); p(3, 18, 2, 2, SPARK); p(17, 18, 2, 2, SPARK); },
+} );
